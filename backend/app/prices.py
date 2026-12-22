@@ -331,6 +331,9 @@ _CRYPTO_ALIASES = {
     "monero": "XMR",
     "stellar": "XLM",
     "bitcoincash": "BCH",
+    # Nano by its ticker only: NANO is a live Nasdaq listing, so the name
+    # would steal it, while XNO alone names no traded equity.
+    "xno": "XNO",
 }
 
 

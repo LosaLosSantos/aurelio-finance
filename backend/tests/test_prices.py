@@ -178,13 +178,14 @@ def test_a_coin_name_resolves_to_a_pair():
     assert prices.resolve_symbol("BTC", "EUR") == "BTC-EUR"
     assert prices.resolve_symbol("  ethereum ", "EUR") == "ETH-EUR"
     assert prices.resolve_symbol("Bitcoin", "USD") == "BTC-USD"
+    assert prices.resolve_symbol("XNO", "EUR") == "XNO-EUR"
 
 
 def test_resolution_never_hijacks_a_real_ticker():
     """The failure mode to avoid: an alias quietly stealing an equity's ticker
     and pricing a different instrument. Anything already shaped like a symbol
     passes through untouched."""
-    for sym in ["VWCE.MI", "KO", "BTC-USD", "OR.PA", "LINK", "DOT", "ADA"]:
+    for sym in ["VWCE.MI", "KO", "BTC-USD", "OR.PA", "LINK", "DOT", "ADA", "NANO"]:
         assert prices.resolve_symbol(sym, "EUR") == sym
 
 
